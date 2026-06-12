@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Madrid CF — Los Blancos 2025/26</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dim: #7A6030;
+    --white: #FFFFFF;
+    --off-white: #F5F0E8;
+    --dark: #0A0A0F;
+    --dark2: #111118;
+    --dark3: #1A1A24;
+    --purple-dark: #12101E;
+    --text-muted: #888899;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  #hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?w=1800&q=80');
+    background-size: cover;
+    background-position: center 30%;
+    filter: brightness(0.28) saturate(0.6);
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  #hero-bg.loaded { transform: scale(1); }
+
+  #hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, var(--dark) 90%),
+                linear-gradient(to bottom, transparent 40%, var(--dark) 100%);
+  }
+
+  #particles-canvas {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-crest {
+    width: 110px;
+    margin-bottom: 28px;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.6));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(56px, 10vw, 110px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    color: var(--white);
+    text-shadow: 0 0 80px rgba(201,168,76,0.25);
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--gold);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), #8B6914);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+    margin-top: 20px;
+    text-transform: uppercase;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    margin-top: 50px;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollpulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollpulse {
+    0%,100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { position: relative; }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--white);
+  }
+
+  /* ─── ABOUT CLUB ─── */
+  #about {
+    padding: 120px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-img-wrap {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .about-img-wrap img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85) saturate(0.8);
+    transition: filter 0.5s;
+  }
+
+  .about-img-wrap:hover img { filter: brightness(1) saturate(1); }
+
+  .about-img-frame {
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .about-gold-tag {
+    position: absolute;
+    top: 24px;
+    right: -14px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    padding: 8px 18px;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .about-text { padding: 20px 0; }
+
+  .about-text p {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-milestones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .milestone {
+    padding: 20px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+    background: rgba(201,168,76,0.03);
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .milestone:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.07);
+  }
+
+  .milestone-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .milestone-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+    margin: 0 auto;
+  }
+
+  /* ─── SQUAD SECTION ─── */
+  #squad {
+    padding: 100px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .squad-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .squad-header .section-label {
+    justify-content: center;
+  }
+
+  .squad-header .section-label::before { display: none; }
+
+  /* Position tabs */
+  .position-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .pos-tab {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .pos-tab:hover {
+    border-color: rgba(201,168,76,0.5);
+    color: var(--gold);
+  }
+
+  .pos-tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+    font-weight: 600;
+  }
+
+  /* ─── PLAYER GRID ─── */
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .player-card {
+    position: relative;
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    animation: fadeup 0.5s ease both;
+  }
+
+  @keyframes fadeup {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .player-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.08);
+  }
+
+  .player-img-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 260px;
+    background: linear-gradient(to bottom, #1A1A2E, #0A0A15);
+  }
+
+  .player-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s ease, filter 0.3s;
+    filter: brightness(0.9) saturate(0.85);
+  }
+
+  .player-card:hover .player-img-wrap img {
+    transform: scale(1.06);
+    filter: brightness(1) saturate(1);
+  }
+
+  .player-number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(10,10,15,0.8);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 4px 10px;
+    border-radius: 2px;
+    backdrop-filter: blur(4px);
+  }
+
+  .player-pos-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 9px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .pos-gk { background: rgba(255,150,50,0.2); color: #FF9632; border: 1px solid rgba(255,150,50,0.3); }
+  .pos-def { background: rgba(50,180,255,0.2); color: #32B4FF; border: 1px solid rgba(50,180,255,0.3); }
+  .pos-mid { background: rgba(100,220,100,0.2); color: #64DC64; border: 1px solid rgba(100,220,100,0.3); }
+  .pos-fwd { background: rgba(255,80,80,0.2); color: #FF5050; border: 1px solid rgba(255,80,80,0.3); }
+
+  .player-img-gradient {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to top, var(--dark3), transparent);
+    pointer-events: none;
+  }
+
+  .player-info {
+    padding: 18px 20px 20px;
+  }
+
+  .player-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+
+  .player-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .player-country {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .player-age {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .player-card-shine {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.04), transparent);
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
+
+  .player-card:hover .player-card-shine { left: 150%; }
+
+  /* ─── BERNABEU SECTION ─── */
+  #stadium {
+    position: relative;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stadium-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.22) saturate(0.5);
+  }
+
+  .stadium-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, var(--dark) 0%, transparent 20%, transparent 80%, var(--dark) 100%);
+  }
+
+  .stadium-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 80px 40px;
+  }
+
+  .stadium-content .section-label { justify-content: center; }
+  .stadium-content .section-label::before { display: none; }
+
+  .stadium-content .section-title {
+    font-size: clamp(40px, 7vw, 80px);
+    margin: 10px 0 24px;
+  }
+
+  .stadium-content p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .stadium-facts {
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    margin-top: 60px;
+    flex-wrap: wrap;
+  }
+
+  .sfact-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .sfact-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ─── TROPHIES ─── */
+  #trophies {
+    padding: 100px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .trophies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 60px;
+  }
+
+  .trophy-item {
+    padding: 30px 20px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    text-align: center;
+    background: rgba(201,168,76,0.03);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trophy-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .trophy-item:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.06);
+    transform: translateY(-4px);
+  }
+
+  .trophy-item:hover::before { transform: scaleX(1); }
+
+  .trophy-icon { font-size: 36px; margin-bottom: 14px; }
+
+  .trophy-count {
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .trophy-name {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ─── COACH ─── */
+  #coach {
+    padding: 60px 60px 120px;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .coach-img {
+    position: relative;
+  }
+
+  .coach-img img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 4px;
+    filter: brightness(0.85) saturate(0.7);
+    transition: filter 0.5s;
+  }
+
+  .coach-img:hover img { filter: brightness(1) saturate(1); }
+
+  .coach-gold-line {
+    position: absolute;
+    left: -20px;
+    top: 40px;
+    bottom: 40px;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+
+  .coach-title-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .coach-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .coach-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .coach-bio {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .coach-bio strong {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--purple-dark);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 60px 60px 40px;
+    text-align: center;
+  }
+
+  .footer-crest {
+    width: 60px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+
+  .footer-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .footer-motto {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    letter-spacing: 2px;
+    font-style: italic;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    margin-top: 40px;
+    letter-spacing: 1px;
+  }
+
+  /* ─── HIDDEN ─── */
+  .player-card.hidden { display: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #about, #coach {
+      grid-template-columns: 1fr;
+      padding: 80px 24px;
+      gap: 40px;
+    }
+    #squad, #trophies { padding: 80px 24px; }
+    .hero-stats { gap: 30px; }
+    .stadium-facts { gap: 30px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-title { letter-spacing: -1px; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+    footer { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ╔══ HERO ══╗ -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <div id="hero-overlay"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="hero-content">
+    <img class="hero-crest"
+         src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+         alt="Real Madrid Crest"
+         onerror="this.src='https://via.placeholder.com/110x110/C9A84C/0A0A0F?text=RM'">
+
+    <div class="hero-eyebrow">Hala Madrid · Temporada 2025 / 26</div>
+
+    <h1 class="hero-title">
+      REAL<br>
+      <span>MADRID</span>
+    </h1>
+
+    <p class="hero-sub">Los Blancos · Santiago Bernabéu</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">15</div>
+        <div class="hero-stat-label">Лиги Чемпионов</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">36</div>
+        <div class="hero-stat-label">Чемпионатов Испании</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">121</div>
+        <div class="hero-stat-label">Лет Истории</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">#1</div>
+        <div class="hero-stat-label">Клуб Мира</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ╔══ ABOUT ══╗ -->
+<section>
+  <div id="about">
+    <div class="about-img-wrap">
+      <img src="https://cdn.sovsport.prod.plat.agency/Xabi_Alonso_Getty_Images_af925904b2.webp"
+           alt="Santiago Bernabeu"
+           onerror="this.src='https://cdn.sovsport.prod.plat.agency/Xabi_Alonso_Getty_Images_af925904b2.webp">
+      <div class="about-img-frame"></div>
+      <div class="about-gold-tag">Est. 1902</div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-label">О клубе</div>
+      <h2 class="section-title">Величайший<br>клуб в истории</h2>
+
+      <p style="margin-top:28px;">Реал Мадрид — испанский профессиональный футбольный клуб, основанный в 1902 году. Базируется в Мадриде и является самым титулованным клубом в истории Лиги Чемпионов УЕФА.</p>
+
+      <p>В сезоне 2025/26 команду возглавил <strong style="color:var(--gold)">Хаби Алонсо</strong> — легендарный экс-полузащитник клуба. Под его руководством «Бланкос» стремятся вернуть европейскую корону после обидного вылета от Арсенала в прошлом сезоне.</p>
+
+      <div class="about-milestones">
+        <div class="milestone">
+          <div class="milestone-num">15×</div>
+          <div class="milestone-text">Лига Чемпионов</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-num">36×</div>
+          <div class="milestone-text">Ла Лига</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-num">8×</div>
+          <div class="milestone-text">Суперкубок Европы</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-num">5×</div>
+          <div class="milestone-text">Клубный ЧМ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider" style="max-width:1200px;margin:0 auto;"></div>
+
+<!-- ╔══ SQUAD ══╗ -->
+<section id="squad">
+  <div class="squad-header">
+    <div class="section-label">Сезон 2025 / 26</div>
+    <h2 class="section-title">Состав команды</h2>
+
+    <div class="position-tabs">
+      <button class="pos-tab active" data-pos="all">Все игроки</button>
+      <button class="pos-tab" data-pos="GK">Вратари</button>
+      <button class="pos-tab" data-pos="DEF">Защитники</button>
+      <button class="pos-tab" data-pos="MID">Полузащитники</button>
+      <button class="pos-tab" data-pos="FWD">Нападающие</button>
+    </div>
+  </div>
+
+  <div class="players-grid" id="playersGrid"></div>
+</section>
+
+<div class="gold-divider" style="max-width:1200px;margin:0 auto;"></div>
+
+<!-- ╔══ BERNABEU ══╗ -->
+<section id="stadium">
+  <div class="stadium-bg"></div>
+  <div class="stadium-overlay"></div>
+  <div class="stadium-content">
+    <div class="section-label">Домашняя арена</div>
+    <h2 class="section-title">Сантьяго<br>Бернабеу</h2>
+    <p>Легендарный стадион в сердце Мадрида — один из самых впечатляющих спортивных сооружений мира. После грандиозной реконструкции стал воплощением архитектурного совершенства.</p>
+    <div class="stadium-facts">
+      <div>
+        <div class="sfact-num">81,044</div>
+        <div class="sfact-label">Вместимость</div>
+      </div>
+      <div>
+        <div class="sfact-num">1947</div>
+        <div class="sfact-label">Год открытия</div>
+      </div>
+      <div>
+        <div class="sfact-num">6</div>
+        <div class="sfact-label">Финалов ЛЧ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ TROPHIES ══╗ -->
+<section id="trophies">
+  <div class="section-label">Трофеи</div>
+  <h2 class="section-title">Коллекция<br>чемпионов</h2>
+
+  <div class="trophies-grid">
+    <div class="trophy-item">
+      <div class="trophy-icon">🏆</div>
+      <div class="trophy-count">15</div>
+      <div class="trophy-name">Лига Чемпионов</div>
+    </div>
+    <div class="trophy-item">
+      <div class="trophy-icon">🥇</div>
+      <div class="trophy-count">36</div>
+      <div class="trophy-name">Ла Лига</div>
+    </div>
+    <div class="trophy-item">
+      <div class="trophy-icon">🥈</div>
+      <div class="trophy-count">20</div>
+      <div class="trophy-name">Кубок Испании</div>
+    </div>
+    <div class="trophy-item">
+      <div class="trophy-icon">⭐</div>
+      <div class="trophy-count">13</div>
+      <div class="trophy-name">Суперкубок Испании</div>
+    </div>
+    <div class="trophy-item">
+      <div class="trophy-icon">🌍</div>
+      <div class="trophy-count">5</div>
+      <div class="trophy-name">Клубный ЧМ</div>
+    </div>
+    <div class="trophy-item">
+      <div class="trophy-icon">🌟</div>
+      <div class="trophy-count">8</div>
+      <div class="trophy-name">Суперкубок УЕФА</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider" style="max-width:1200px;margin:0 auto;"></div>
+
+<!-- ╔══ COACH ══╗ -->
+<section id="coach">
+  <div class="coach-img">
+    <div class="coach-gold-line"></div>
+    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&q=80"
+         alt="Xabi Alonso"
+         onerror="this.src='https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=700&q=80'">
+  </div>
+  <div>
+    <div class="coach-title-label">Главный тренер</div>
+    <h2 class="coach-name">ХАБИ<br>АЛОНСО</h2>
+    <div class="coach-subtitle">Temporada 2025 / 26</div>
+    <p class="coach-bio">
+      Легенда Реал Мадрида вернулся домой. <strong>Хаби Алонсо</strong> — один из величайших полузащитников в истории клуба — принял бразды правления командой в 2025 году, вдохновлённый успехом в Байер Леверкузен, где он выиграл Бундеслигу без единого поражения.
+      <br><br>
+      Под его руководством команда исповедует <strong>атакующий, интенсивный футбол</strong> с высоким прессингом и быстрыми переходами. Алонсо делает ставку на молодых талантов — <strong>Гюлера, Мастантуоно и Гонсало</strong> — наряду с опытными звёздами Мбаппе, Беллингемом и Виниcиусом.
+    </p>
+  </div>
+</section>
+
+<!-- ╔══ FOOTER ══╗ -->
+<footer>
+  <img class="footer-crest"
+       src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+       alt="Real Madrid"
+       onerror="this.style.display='none'">
+  <div class="footer-title">Real Madrid CF</div>
+  <div class="footer-motto">«Hasta el final, siempre» — До конца, всегда</div>
+  <div class="footer-copy">© 2025/26 · Сайт создан в информационных целях · Real Madrid CF</div>
+</footer>
+
+<script>
+// ──────────────────────────────────────────
+// PLAYERS DATA
+// ──────────────────────────────────────────
+const players = [
+  // Goalkeepers
+  { name: "Тибо Куртуа", number: 1, pos: "GK", posLabel: "GK", nation: "🇧🇪 Бельгия", age: 33,
+    img: "https://i.pinimg.com/736x/a6/57/9f/a6579f9207b372342e98f79c75effc74.jpg" },
+  { name: "Андрей Лунин", number: 13, pos: "GK", posLabel: "GK", nation: "🇺🇦 Украина", age: 26,
+    img: "https://img.championat.com/ffBqJhQIjm-oYoR6bCC9bJ_67mDuDBbr609jLZUGoNI/p(q:0)/i/p/m/16538170641077427063.jpg" },
+
+  // Defenders
+  { name: "Даниэль Карвахаль", number: 2, pos: "DEF", posLabel: "DEF", nation: "🇪🇸 Испания", age: 33,
+    img: "https://img.championat.com/c/900x900/news/big/h/f/karvahal-o-pyati-pobedah-reala-v-lige-chempionov-kazhetsya-povtorit-takoe-nevozmozhno_16945402711092571849.jpg" },
+  { name: "Трент Александер-Арнольд", number: 66, pos: "DEF", posLabel: "DEF", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Англия", age: 26,
+    img: "https://zamin.uz/uploads/posts/2025-10/60c2900f74987c2827eefd70e4b33681.webp" },
+  { name: "Эдер Милитао", number: 3, pos: "DEF", posLabel: "DEF", nation: "🇧🇷 Бразилия", age: 27,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReel58sst1ALO_2PdMy1WBSkWV2k4gf0BeUA&s" },
+  { name: "Антонио Рюдигер", number: 22, pos: "DEF", posLabel: "DEF", nation: "🇩🇪 Германия", age: 32,
+    img: "https://preview.redd.it/happy-birthday-to-antonio-rudiger-v0-sr6lktoppdme1.jpg?width=640&crop=smart&auto=webp&s=5f3904a4063ab10c5bf08b9841cbee98f5860e4b" },
+  { name: "Дин Хёйсен", number: 30, pos: "DEF", posLabel: "DEF", nation: "🇳🇱 Нидерланды", age: 20,
+    img: "https://img.sport.bigmir.net/i/10/09/85/28/10098528/be03b532e1c3a90e20f98296edd2e5dd-quality_75Xresize_crop_1Xallow_enlarge_0Xw_740Xh_400.jpg" },
+  { name: "Рауль Асенсио", number: 27, pos: "DEF", posLabel: "DEF", nation: "🇪🇸 Испания", age: 22,
+    img: "https://www.shutterstock.com/image-photo/raul-asencio-real-madrid-cf-260nw-2593939399.jpg" },
+  { name: "Альваро Карерас", number: 35, pos: "DEF", posLabel: "DEF", nation: "🇪🇸 Испания", age: 22,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIAU6pEQt1LANcHv5Vhju6UD2u5OMbUhTUjA&s" },
+  { name: "Ферлан Менди", number: 23, pos: "DEF", posLabel: "DEF", nation: "🇫🇷 Франция", age: 30,
+    img: "https://preview.redd.it/happy-birthday-to-ferland-sinna-mendy-v0-wrkt72vu5n5f1.jpg?width=640&crop=smart&auto=webp&s=7f38002c47d0747ec6cdcaae443b36d39564c2be" },
+  { name: "Фран Гарсиа", number: 20, pos: "DEF", posLabel: "DEF", nation: "🇪🇸 Испания", age: 26,
+    img: "https://sun9-79.userapi.com/s/v1/ig2/nofsnf29aMw6r0XNzgOid0i3J_ymaLBPAha32S0cIdPeFzhyLGHgTLqL_URXkCN3WUeYdP1s78SSfMKO4w-8LymF.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900&from=bu&cs=640x0" },
+
+  // Midfielders
+  { name: "Жуд Беллингем", number: 5, pos: "MID", posLabel: "MID", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Англия", age: 22,
+    img: "https://editorial.uefa.com/resources/0293-1c70204cfbb9-921d278ca059-1000/borussia_dortmund_v_real_madrid_cf_-_uefa_champions_league_final_2023_24.jpeg" },
+  { name: "Федерико Вальверде", number: 8, pos: "MID", posLabel: "MID", nation: "🇺🇾 Уругвай", age: 27,
+    img: "https://external-preview.redd.it/bein-sports-fede-valverde-well-we-are-already-thinking-v0-A4ZV6UcxB1oFt18-tqsSfxG2yVac06kB78JErwgy5vs.jpg?auto=webp&s=8ebc4d65fad854273a30006872076c469319e09b" },
+  { name: "Орельен Чуамени", number: 18, pos: "MID", posLabel: "MID", nation: "🇫🇷 Франция", age: 25,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn-um8LmWBIoxw9v4j6gQjwZThFKKhhR_e5A&s" },
+  { name: "Эдуардо Камавинга", number: 12, pos: "MID", posLabel: "MID", nation: "🇫🇷 Франция", age: 22,
+    img: "https://gbaike-image.cdn.bcebos.com/50da81cb39dbb6fd5266f952907cbc18972bd4079935/50da81cb39dbb6fd5266f952907cbc18972bd4079935_1_1?x-bce-process=image/format,f_auto" },
+  { name: "Арда Гюлер", number: 24, pos: "MID", posLabel: "MID", nation: "🇹🇷 Турция", age: 20,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCuYwjTg53HOTYXWrxOSFtLXtElmRAwtbBjA&s" },
+  { name: "Браим Диас", number: 21, pos: "MID", posLabel: "MID", nation: "🇪🇸 Испания", age: 26,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8aTaFbwMKnPL_2JEs1WSSshQ-lrbQbed1LR_DCe7hpA&s" },
+  { name: "Дани Себальос", number: 19, pos: "MID", posLabel: "MID", nation: "🇪🇸 Испания", age: 29,
+    img: "https://sun9-16.userapi.com/s/v1/ig2/t8LNPZhsA-p2Uv_Q89FdPrecCLqZi6xrzZPj8Ty-wAiLAzeFn8-aGC1UmRpNAoiLyRQk4l1IUFinrQuVJW2uWLTN.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350&from=bu&cs=640x0" },
+
+  // Forwards
+  { name: "Килиан Мбаппе", number: 9, pos: "FWD", posLabel: "FWD", nation: "🇫🇷 Франция", age: 26,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa5ewV62tLL9CLwmNFOyD2vgS4Kxng1aIIBA&s" },
+  { name: "Виниcиус Жуниор", number: 7, pos: "FWD", posLabel: "FWD", nation: "🇧🇷 Бразилия", age: 25,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9HT-lqjjQoP1kMbKzfEmlRlioebHJx2SDqA&s" },
+  { name: "Родриго", number: 11, pos: "FWD", posLabel: "FWD", nation: "🇧🇷 Бразилия", age: 24,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUoqXG2OsRHEZlaYQLkkqlB-84WgLX4NINPQ&s" },
+  { name: "Эндрик", number: 16, pos: "FWD", posLabel: "NEW!", nation: "🇧🇷 Бразилия", age: 18,
+    img: "https://cdn.ruwiki.ru/ruwiki/files/a/a4/%D0%AD%D0%BD%D0%B4%D1%80%D0%B8%D0%BA.png" },
+  { name: "Франко Мастантуоно", number: 31, pos: "FWD", posLabel: "NEW!", nation: "🇦🇷 Аргентина", age: 18,
+    img: "https://img.uefa.com/imgml/TP/players/1/2026/cutoff/250210290.webp" },
+  { name: "Гонсало Гарсиа", number: 36, pos: "FWD", posLabel: "NEW!", nation: "🇪🇸 Испания", age: 21,
+    img: "https://newsfootball.uz/uploads/cmsPage/1764200396470.webp" },
+];
+
+// ──────────────────────────────────────────
+// RENDER PLAYERS
+// ──────────────────────────────────────────
+const grid = document.getElementById('playersGrid');
+
+const posClass = { GK: 'pos-gk', DEF: 'pos-def', MID: 'pos-mid', FWD: 'pos-fwd' };
+
+function renderPlayers(filter) {
+  grid.innerHTML = '';
+  const visible = filter === 'all' ? players : players.filter(p => p.pos === filter);
+  visible.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'player-card';
+    card.style.animationDelay = (i * 0.05) + 's';
+    card.innerHTML = `
+      <div class="player-card-shine"></div>
+      <div class="player-img-wrap">
+        <img src="${p.img}" alt="${p.name}"
+             onerror="this.src='https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&q=80'">
+        <div class="player-number">#${p.number}</div>
+        <div class="player-pos-badge ${posClass[p.pos]}">${p.posLabel}</div>
+        <div class="player-img-gradient"></div>
+      </div>
+      <div class="player-info">
+        <div class="player-name">${p.name}</div>
+        <div class="player-meta">
+          <div class="player-country">${p.nation}</div>
+          <div class="player-age">${p.age}</div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+renderPlayers('all');
+
+// Tabs
+document.querySelectorAll('.pos-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pos-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPlayers(btn.dataset.pos);
+  });
+});
+
+// ──────────────────────────────────────────
+// PARTICLES
+// ──────────────────────────────────────────
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initParticles() {
+  particles = Array.from({ length: 70 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 1.5 + 0.3,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3 - 0.1,
+    a: Math.random()
+  }));
+}
+
+function animParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.a += 0.005;
+    if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+    if (p.x < -5 || p.x > W + 5) { p.x = Math.random() * W; p.y = Math.random() * H; }
+    const alpha = (Math.sin(p.a) * 0.5 + 0.5) * 0.6;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(animParticles);
+}
+
+resize(); initParticles(); animParticles();
+window.addEventListener('resize', () => { resize(); initParticles(); });
+
+// Hero BG parallax
+const heroBg = document.getElementById('hero-bg');
+setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  heroBg.style.transform = `scale(1) translateY(${y * 0.3}px)`;
+});
+
+// Scroll-reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.milestone, .trophy-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
